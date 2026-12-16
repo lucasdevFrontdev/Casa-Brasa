@@ -8,7 +8,7 @@ Landing page responsiva para um restaurante fictício, criada para praticar estr
 
 ## Conceito visual
 
-A identidade combina preto profundo, carvão, laranja de brasa e fotografia gastronômica. A interface foi pensada para desktop, notebook, tablet e celular, com navegação adaptável e efeitos que respeitam a preferência do usuário por movimento reduzido.
+A identidade combina preto profundo, carvão, laranja de brasa e imagens dinâmicas. A interface foi pensada para desktop, notebook, tablet e celular, com navegação adaptável e efeitos que respeitam a preferência do usuário por movimento reduzido.
 
 ## Tecnologias e bibliotecas
 
@@ -20,8 +20,7 @@ A identidade combina preto profundo, carvão, laranja de brasa e fotografia gast
 | Bootstrap 5.3 | Grid responsivo, navbar, collapse e carousel |
 | Bootstrap Icons | Ícones da interface |
 | jQuery 3.7 | Eventos e estados interativos dos cards |
-| GSAP 3 + ScrollTrigger | Animações de entrada e entradas coreografadas, animações do hero, efeitos acionados pela rolagem e microinterações |
-| Chart.js 4 | Gráfico conceitual dos três pilares da marca |
+| GSAP 3 + ScrollTrigger | Animações de entrada , animações do hero, efeitos acionados pela rolagem |
 | Google Fonts | Tipografia DM Sans e Playfair Display |
 
 As bibliotecas são carregadas por CDN; não é necessário processo de build ou instalação de pacotes para publicar no GitHub Pages. O projeto mantém alternativas em CSS e JavaScript nativo para que o conteúdo continue acessível caso uma biblioteca externa não carregue.
