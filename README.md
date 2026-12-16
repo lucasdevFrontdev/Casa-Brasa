@@ -38,10 +38,6 @@ As bibliotecas são carregadas por CDN; não é necessário processo de build ou
 2. Abra `index.html` no navegador ou use a extensão Live Server no VS Code.
 3. Para carregar as bibliotecas externas, mantenha conexão com a internet.
 
-## Publicação
-
-O projeto é um site estático e pode ser hospedado pelo GitHub Pages. A origem de publicação deve apontar para a branch `main` e a pasta raiz (`/(root)`) caso seja usada a publicação por branch.
-
 ## Observação acadêmica
 
 Casa Brasa é uma marca fictícia criada para fins educacionais. Fotos são carregadas de fontes externas (Unsplash), e-mail, localização, redes sociais e itens do cardápio são demonstrativos. O gráfico apresenta pilares conceituais da identidade, não indicadores reais de vendas ou desempenho.
