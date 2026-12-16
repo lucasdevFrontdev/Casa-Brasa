@@ -2,8 +2,8 @@ document.addEventListener("DOMContentLoaded",()=>{
  const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
  const year=$("#year"); if(year) year.textContent=new Date().getFullYear();
  if(window.jQuery){
-  $(".menu-card").on("mouseenter focusin",function(){$(this).addClass("is-interacting");})
-   .on("mouseleave focusout",function(){$(this).removeClass("is-interacting");});
+  window.jQuery(".menu-card").on("mouseenter focusin",function(){window.jQuery(this).addClass("is-interacting");})
+   .on("mouseleave focusout",function(){window.jQuery(this).removeClass("is-interacting");});
  }
  const header=$(".site-header"), back=$(".back-to-top"), reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
  const progress=document.createElement("div");progress.className="cb-progress";progress.setAttribute("aria-hidden","true");document.body.append(progress);
