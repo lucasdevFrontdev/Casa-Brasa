@@ -291,11 +291,26 @@ img{display:block;max-width:100%}a{-webkit-tap-highlight-color:transparent}
 }
 
 
-/* FAIL-SAFE: page content is visible even if an animation library or observer fails. */
-.reveal,
-.reveal.is-visible{
-  opacity:1!important;
-  visibility:visible!important;
-  filter:none!important;
-  transform:none!important;
+
+html.js-motion .reveal:not(.is-visible){
+  opacity:0;
+  filter:blur(3px);
+  transform:translate3d(0,28px,0);
+}
+html.js-motion .reveal.is-visible{
+  opacity:1;
+  filter:blur(0);
+  transform:translate3d(0,0,0);
+}
+.reveal{
+  transition:opacity .8s ease,transform .8s var(--ease),filter .8s ease;
+  will-change:opacity,transform;
+}
+@media(prefers-reduced-motion:reduce){
+  html.js-motion .reveal:not(.is-visible),
+  html.js-motion .reveal.is-visible{
+    opacity:1;
+    filter:none;
+    transform:none;
+  }
 }
