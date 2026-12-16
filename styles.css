@@ -323,3 +323,33 @@ html.js-motion .reveal.is-visible{
  .floating-stamp,.hero-orbit,.contact-circle{animation:none!important}
  .btn-primary-custom:before,.btn-light-custom:before,.nav-contact:before{display:none}
 }
+
+/* Atmosfera viva da brasa */
+.hero-section{isolation:isolate}
+.ember-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.72}
+.hero-copy,.hero-visual{z-index:3}
+.food-frame{position:relative;transition:transform .65s cubic-bezier(.2,.8,.2,1),box-shadow .65s}
+.food-frame:before{content:"";position:absolute;inset:-1px;z-index:2;pointer-events:none;border:1px solid #ff9a5b66;opacity:.5;transition:inset .5s,opacity .5s}
+.food-frame:hover:before{inset:-9px;opacity:1}
+.carousel-item.active img{animation:cbKenBurns 5.2s cubic-bezier(.2,.65,.3,1) both}
+@keyframes cbKenBurns{from{transform:scale(1.09);filter:brightness(.7) saturate(.8)}to{transform:scale(1);filter:brightness(1) saturate(1.08)}}
+.floating-stamp{transform-origin:50% 50%;will-change:transform}
+.ritual-icon{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.ritual-step:hover .ritual-icon{transform:rotate(-12deg) scale(1.13);box-shadow:0 0 32px #f4773555}
+.menu-photo img{transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .6s}
+.menu-card:hover .menu-photo img{transform:scale(1.09);filter:saturate(1.2) contrast(1.08)}
+.menu-number{transition:transform .45s,background .45s}
+.menu-card:hover .menu-number{transform:translateY(-5px) rotate(-8deg);background:var(--orange)}
+.experience-tile img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .8s}
+.experience-tile:hover img{transform:scale(1.07);filter:saturate(1.15)}
+.quote-mark{display:inline-block;animation:quoteBreath 4s ease-in-out infinite}
+@keyframes quoteBreath{0%,100%{transform:translateY(0) rotate(-4deg);text-shadow:0 0 0 #f4773500}50%{transform:translateY(-8px) rotate(4deg);text-shadow:0 0 30px #f4773566}}
+@media(max-width:767.98px){
+ .ember-canvas{opacity:.4}
+ .food-frame:hover{transform:none}
+ .carousel-item.active img{animation-duration:6s}
+}
+@media(prefers-reduced-motion:reduce){
+ .carousel-item.active img,.quote-mark{animation:none!important}
+ .menu-card:hover .menu-photo img,.experience-tile:hover img{transform:none}
+}
