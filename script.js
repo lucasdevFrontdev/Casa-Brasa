@@ -83,9 +83,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  // GSAP + ScrollTrigger add a second, lightweight layer of editorial motion.
  if(window.gsap&&!reduce){
   if(window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
-  gsap.fromTo(".hero-copy .eyebrow",{y:18,opacity:0},{y:0,opacity:1,duration:.8,ease:"power3.out",delay:.12});
-  gsap.fromTo(".hero-copy h1",{y:32,opacity:0},{y:0,opacity:1,duration:1,ease:"power3.out",delay:.22});
-  gsap.fromTo(".hero-visual",{y:28,opacity:0,scale:.985},{y:0,opacity:1,scale:1,duration:1.1,ease:"power3.out",delay:.35});
+  // Hero content is kept visible by CSS; motion must never hide the first screen.
   if(window.ScrollTrigger){
    gsap.utils.toArray(".ritual-step,.brand-chart-card,.experience-tile,.menu-card").forEach((el,i)=>{
     gsap.fromTo(el,{y:26,opacity:0},{y:0,opacity:1,duration:.75,ease:"power2.out",delay:(i%3)*.08,scrollTrigger:{trigger:el,start:"top 88%",once:true}});
