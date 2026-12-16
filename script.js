@@ -113,14 +113,6 @@ document.addEventListener("DOMContentLoaded",()=>{
  if(window.gsap&&!reduce){
   try{
    if(window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
-   const intro=gsap.timeline({defaults:{ease:"power3.out"}});
-   intro.from(".hero-copy .eyebrow",{y:18,opacity:0,duration:.65,delay:.08})
-    .from(".hero-copy h1",{y:30,opacity:0,duration:.85},"-=.38")
-    .from(".hero-copy .hero-lead, .hero-copy .hero-location",{y:18,opacity:0,duration:.65,stagger:.12},"-=.48")
-    .from(".hero-copy .hero-actions, .hero-copy .hero-note",{y:14,opacity:0,duration:.6,stagger:.1},"-=.35")
-    .from(".hero-visual",{y:26,opacity:0,scale:.985,duration:1},"-=.7")
-    .from(".floating-stamp",{scale:.65,rotation:-18,opacity:0,duration:.8,ease:"back.out(1.7)"},"-=.45")
-    .from(".visual-caption",{y:12,opacity:0,duration:.55},"-=.35");
    gsap.to(".floating-stamp",{y:-9,rotation:3,duration:2.8,repeat:-1,yoyo:true,ease:"sine.inOut",delay:1.2});
    gsap.to(".hero-orbit.orbit-one",{rotation:360,duration:32,repeat:-1,ease:"none"});
    gsap.to(".hero-orbit.orbit-two",{rotation:-360,duration:42,repeat:-1,ease:"none"});
