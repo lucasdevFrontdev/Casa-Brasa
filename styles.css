@@ -122,7 +122,7 @@ img{display:block;max-width:100%}a{-webkit-tap-highlight-color:transparent}
 .footer-bottom a{color:var(--ember);text-decoration:none}.footer-bottom a:hover{color:white}
 .back-to-top{position:fixed;z-index:900;right:28px;bottom:28px;width:46px;height:46px;display:grid;place-items:center;border:1px solid #ffb17a55;border-radius:50%;background:linear-gradient(145deg,#ff9954,#d44b20);color:white;text-decoration:none;box-shadow:0 10px 30px #000a,0 0 0 6px #f274321a;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,visibility .3s,transform .3s}
 .back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0)}.back-to-top:hover{transform:translateY(-5px);color:white}
-.reveal{opacity:0;filter:blur(3px);transform:translate3d(0,32px,0);transition:opacity .85s ease,transform .85s var(--ease),filter .85s ease}
+.reveal{opacity:1;filter:none;transform:none;transition:opacity .8s ease,transform .8s var(--ease),filter .8s ease}
 .reveal.is-visible{opacity:1;filter:blur(0);transform:translate3d(0,0,0)}
 .delay-1{transition-delay:.12s}.delay-2{transition-delay:.22s}.delay-3{transition-delay:.32s}
 .cb-progress{position:fixed;z-index:1200;left:0;top:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#b63b18,#f27432,#ffb477);box-shadow:0 0 12px #f2743277;pointer-events:none}
