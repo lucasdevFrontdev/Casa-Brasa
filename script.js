@@ -28,6 +28,36 @@ document.addEventListener("DOMContentLoaded",()=>{
    reveal.forEach(el=>el.classList.add("is-visible"));
   }
  }else reveal.forEach(el=>el.classList.add("is-visible"));
+ const emberCanvas=$(".ember-canvas");
+ if(emberCanvas&&!reduce){
+  const ctx=emberCanvas.getContext("2d");
+  if(ctx){
+   let width=0,height=0,embers=[],raf=0;
+   const resizeEmbers=()=>{
+    const rect=emberCanvas.getBoundingClientRect();
+    width=rect.width;height=rect.height;
+    const dpr=Math.min(devicePixelRatio||1,1.5);
+    emberCanvas.width=Math.round(width*dpr);emberCanvas.height=Math.round(height*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const amount=innerWidth<768?13:25;
+    embers=Array.from({length:amount},()=>({x:Math.random()*width,y:Math.random()*height,r:1+Math.random()*2.2,v:.18+Math.random()*.48,drift:(Math.random()-.5)*.35,a:.15+Math.random()*.5,phase:Math.random()*6}));
+   };
+   const drawEmbers=()=>{
+    ctx.clearRect(0,0,width,height);
+    embers.forEach(p=>{
+     p.y-=p.v;p.x+=p.drift+Math.sin(p.phase+=.012)*.16;
+     if(p.y<-8){p.y=height+8;p.x=Math.random()*width;}
+     if(p.x<-8)p.x=width+8;if(p.x>width+8)p.x=-8;
+     ctx.beginPath();ctx.fillStyle="rgba(255,137,75,"+p.a+")";ctx.shadowColor="#f47735";ctx.shadowBlur=12;ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+    });
+    ctx.shadowBlur=0;
+    if(!document.hidden)raf=requestAnimationFrame(drawEmbers);
+   };
+   resizeEmbers();drawEmbers();
+   addEventListener("resize",()=>{cancelAnimationFrame(raf);resizeEmbers();drawEmbers();},{passive:true});
+   document.addEventListener("visibilitychange",()=>{cancelAnimationFrame(raf);if(!document.hidden)drawEmbers();});
+  }
+ }
  const nav=$("#mainNav"), toggler=$(".menu-toggle");
  nav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
   if(innerWidth<992&&nav.classList.contains("show")&&window.bootstrap)bootstrap.Collapse.getOrCreateInstance(nav).hide();
@@ -88,7 +118,12 @@ document.addEventListener("DOMContentLoaded",()=>{
     .from(".hero-copy h1",{y:30,opacity:0,duration:.85},"-=.38")
     .from(".hero-copy .hero-lead, .hero-copy .hero-location",{y:18,opacity:0,duration:.65,stagger:.12},"-=.48")
     .from(".hero-copy .hero-actions, .hero-copy .hero-note",{y:14,opacity:0,duration:.6,stagger:.1},"-=.35")
-    .from(".hero-visual",{y:26,opacity:0,scale:.985,duration:1},"-=.7");
+    .from(".hero-visual",{y:26,opacity:0,scale:.985,duration:1},"-=.7")
+    .from(".floating-stamp",{scale:.65,rotation:-18,opacity:0,duration:.8,ease:"back.out(1.7)"},"-=.45")
+    .from(".visual-caption",{y:12,opacity:0,duration:.55},"-=.35");
+   gsap.to(".floating-stamp",{y:-9,rotation:3,duration:2.8,repeat:-1,yoyo:true,ease:"sine.inOut",delay:1.2});
+   gsap.to(".hero-orbit.orbit-one",{rotation:360,duration:32,repeat:-1,ease:"none"});
+   gsap.to(".hero-orbit.orbit-two",{rotation:-360,duration:42,repeat:-1,ease:"none"});
    if(window.ScrollTrigger){
     gsap.utils.toArray(".ritual-step, .experience-tile, .menu-card, .brand-chart-card, .contact-card").forEach((element,index)=>{
      gsap.fromTo(element,{y:38,opacity:0,scale:.985},{y:0,opacity:1,scale:1,duration:.9,ease:"power3.out",delay:(index%3)*.07,scrollTrigger:{trigger:element,start:"top 88%",once:true}});
