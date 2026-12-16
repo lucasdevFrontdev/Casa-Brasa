@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  };
  addEventListener("scroll",()=>{if(!scheduled){requestAnimationFrame(updateScroll);scheduled=true;}},{passive:true});
  addEventListener("resize",updateScroll,{passive:true});updateScroll();
- const reveal=$(".reveal");
+ const reveal=$$(".reveal");
  if("IntersectionObserver" in window&&!reduce){
   try{
    const observer=new IntersectionObserver((entries,obs)=>entries.forEach(entry=>{
@@ -23,7 +23,8 @@ document.addEventListener("DOMContentLoaded",()=>{
    }),{threshold:.08,rootMargin:"0px 0px -24px 0px"});
    reveal.forEach(el=>observer.observe(el));
    document.documentElement.classList.add("js-motion");
-  }catch(error){
+  }catch{
+   document.documentElement.classList.remove("js-motion");
    reveal.forEach(el=>el.classList.add("is-visible"));
   }
  }else reveal.forEach(el=>el.classList.add("is-visible"));
@@ -80,15 +81,23 @@ document.addEventListener("DOMContentLoaded",()=>{
   new Chart(chartCanvas,{type:"doughnut",data:{labels:["Fogo & sabor","Cuidado no preparo","Encontro à mesa"],datasets:[{data:[1,1,1],backgroundColor:["#f47735","#ffb078","#8d4528"],borderColor:"#15100c",borderWidth:5,hoverOffset:9,spacing:4}]},options:{responsive:true,maintainAspectRatio:true,cutout:"72%",plugins:{legend:{display:false},tooltip:{enabled:false}}}});
  }
  if(window.gsap&&!reduce){
-  if(window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
-  gsap.fromTo(".hero-copy .eyebrow",{y:18},{y:0,duration:.7,ease:"power3.out",delay:.08,clearProps:"transform"});
-  gsap.fromTo(".hero-copy h1",{y:24},{y:0,duration:.9,ease:"power3.out",delay:.16,clearProps:"transform"});
-  gsap.fromTo(".hero-copy .hero-lead, .hero-copy .hero-location",{y:16},{y:0,duration:.75,ease:"power2.out",delay:.28,stagger:.08,clearProps:"transform"});
-  gsap.fromTo(".hero-visual",{y:22},{y:0,duration:1,ease:"power3.out",delay:.2,clearProps:"transform"});
-  if(window.ScrollTrigger){
-   gsap.utils.toArray(".ritual-step, .experience-tile, .menu-card, .brand-chart-card, .contact-card").forEach((element,index)=>{
-    gsap.fromTo(element,{y:34,scale:.985},{y:0,scale:1,duration:.85,ease:"power3.out",delay:(index%3)*.06,scrollTrigger:{trigger:element,start:"top 88%",once:true},clearProps:"transform"});
-   });
+  try{
+   if(window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
+   const intro=gsap.timeline({defaults:{ease:"power3.out"}});
+   intro.from(".hero-copy .eyebrow",{y:18,opacity:0,duration:.65,delay:.08})
+    .from(".hero-copy h1",{y:30,opacity:0,duration:.85},"-=.38")
+    .from(".hero-copy .hero-lead, .hero-copy .hero-location",{y:18,opacity:0,duration:.65,stagger:.12},"-=.48")
+    .from(".hero-copy .hero-actions, .hero-copy .hero-note",{y:14,opacity:0,duration:.6,stagger:.1},"-=.35")
+    .from(".hero-visual",{y:26,opacity:0,scale:.985,duration:1},"-=.7");
+   if(window.ScrollTrigger){
+    gsap.utils.toArray(".ritual-step, .experience-tile, .menu-card, .brand-chart-card, .contact-card").forEach((element,index)=>{
+     gsap.fromTo(element,{y:38,opacity:0,scale:.985},{y:0,opacity:1,scale:1,duration:.9,ease:"power3.out",delay:(index%3)*.07,scrollTrigger:{trigger:element,start:"top 88%",once:true}});
+    });
+    gsap.from(".ritual-line",{scaleX:0,transformOrigin:"left center",duration:1.2,ease:"power2.inOut",scrollTrigger:{trigger:".ritual-visual",start:"top 78%",once:true}});
+   }
+  }catch{
+   document.documentElement.classList.remove("js-motion");
+   reveal.forEach(el=>el.classList.add("is-visible"));
   }
  }
 });
