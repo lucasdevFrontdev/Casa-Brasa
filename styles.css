@@ -11,3 +11,110 @@ main>section{width:100%;max-width:100%;}
 @media(max-width:767.98px){
   .topline,.site-header,main,.site-footer{width:100%;max-width:100%}
 }
+
+/* =========================================================
+   CASA BRASA — DARK EDITION + VIEWPORT WIDTH HOTFIX
+   ========================================================= */
+:root{
+  color-scheme:dark;
+  --ink:#080807;--brown:#17110e;--orange:#f06a2d;--orange-deep:#bd431c;
+  --ember:#ff9a55;--cream:#0d0c0b;--paper:#11100f;--sand:#1b1714;
+  --muted:#b9a394;--line:rgba(255,226,204,.12);
+  --shadow:0 28px 75px rgba(0,0,0,.42);
+}
+html,body{
+  width:100vw!important;max-width:100vw!important;min-width:320px;
+  margin:0!important;padding:0!important;overflow-x:hidden!important;
+  background:#0b0a09!important;
+}
+body{color:#f8eee5!important;background:#0b0a09!important}
+.topline,.site-header,.hero-section,.intro-section,.experience-section,
+.menu-section,.quote-section,.contact-section,.site-footer{
+  width:100vw!important;max-width:100vw!important;margin-left:0!important;margin-right:0!important;
+}
+main{display:block!important;width:100vw!important;max-width:100vw!important;margin:0!important;padding:0!important}
+main>section{display:block;width:100vw!important;max-width:100vw!important;min-width:0;margin-left:0!important;margin-right:0!important}
+.container{width:100%!important;max-width:1180px!important;margin-left:auto!important;margin-right:auto!important}
+.topline{background:#050505!important;color:#d6b9a5!important;border-bottom:1px solid rgba(255,255,255,.06)}
+.site-header{background:rgba(12,11,10,.94)!important;border-bottom:1px solid rgba(255,255,255,.09)!important}
+.site-header.is-scrolled{background:rgba(8,8,7,.98)!important;box-shadow:0 12px 35px #0009!important}
+.brand,.brand-name{color:#fff1e7}
+.brand-name small{color:#a88c78}
+.nav-link{color:#e5d5c8!important}
+.nav-link:hover,.nav-link.active{color:var(--ember)!important}
+.nav-contact{background:var(--orange)!important;color:#160c07!important}
+.nav-contact i{color:#2a1108}
+.menu-toggle span{background:#fff1e7}
+.hero-section{
+  background:
+   radial-gradient(ellipse at 78% 50%,rgba(196,75,31,.25),transparent 42%),
+   radial-gradient(ellipse at 10% 10%,rgba(255,148,78,.08),transparent 34%),
+   linear-gradient(135deg,#0b0a09 0%,#17100d 55%,#21110b 100%)!important;
+  color:#fff1e7;overflow:hidden
+}
+.hero-grain{opacity:.11}
+.hero-orbit{border-color:rgba(255,145,83,.2)}
+.hero-copy h1,.intro-copy h2,.section-heading h2,.experience-heading h2,.contact-content h2{color:#fff2e8}
+.hero-copy h1 em,.intro-copy h2 em,.section-heading h2 em,.experience-heading h2 em{color:var(--ember)}
+.eyebrow{color:#f2a16f}
+.hero-lead,.hero-location,.hero-note{color:#c4ad9c}
+.hero-location strong{color:var(--ember)}
+.text-link,.dark-link{color:#fff0e5;border-color:#674331}
+.text-link:hover,.dark-link:hover{color:var(--ember)}
+.food-frame{border-color:#211711;box-shadow:0 28px 70px #000b}
+.visual-caption{color:#c3a28c}
+.scroll-cue{color:#c7a58d}
+.hero-bottomline{color:#b78b6e}
+.intro-section{background:#100f0e!important;color:#f8eee5}
+.intro-copy p{color:#c0aea0}
+.image-stack .intro-img{box-shadow:18px 18px 0 #24160f}
+.image-index{color:#bda18d}
+.experience-section{background:#050505!important;color:#fff1e7}
+.experience-section:before{border-color:#5a2b1c}
+.experience-tile{background:#1a120e}
+.experience-note{background:linear-gradient(145deg,#e9682c,#a93618);box-shadow:0 15px 45px #0005}
+.menu-section{background:#17110e!important;color:#fff0e5}
+.section-heading p{color:#bca99a}
+.menu-card{background:linear-gradient(160deg,#24201d,#151311);border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 40px #0006}
+.menu-card h3{color:#fff1e6}
+.menu-card p{color:#c0afa1}
+.menu-category{color:#ff9b60}
+.menu-number{background:#17100d;color:#ffad78;border:1px solid #71412a}
+.menu-arrow{border-color:#70452f;color:#ff9b60}
+.menu-disclaimer{color:#a9917e}
+.quote-section{background:#080706!important;color:#fff0e5;border-top:1px solid #2b1b13;border-bottom:1px solid #2b1b13}
+.quote-section p em{color:var(--ember)}
+.quote-sign{color:#b99b85}
+.quote-decoration{color:#713b24}
+.contact-section{background:#100f0e!important}
+.contact-card{background:radial-gradient(circle at 80% 30%,rgba(255,183,125,.18),transparent 30%),linear-gradient(115deg,#a93416,#ef682b 72%,#f1843f);box-shadow:0 28px 70px #0009;border:1px solid #ffb17a35}
+.contact-content h2 em{color:#2a1109}
+.site-footer{background:#050505!important;color:#fff0e5;border-top:1px solid #2d1b12}
+.footer-main>p{color:#c1a48e}
+.footer-nav a{color:#d7c3b4}
+.footer-bottom{border-color:#34251e;color:#987e6c}
+.footer-bottom a{color:#ff9b60}
+.social-links a{border-color:#65412e;color:#ffad78}
+.social-links a:hover{background:var(--orange);border-color:var(--orange)}
+.back-to-top{background:var(--orange);color:#1a0c06;box-shadow:0 8px 25px #0009}
+.back-to-top:hover{background:#fff0e5;color:#170d08}
+::selection{background:#ef6a2e;color:#160b06}
+@media(min-width:992px){
+ .hero-section{min-height:720px}
+ .hero-section>.container{max-width:1180px!important}
+}
+@media(max-width:991.98px){
+ .container{max-width:760px!important}
+ .hero-section{padding-top:58px;padding-bottom:68px}
+}
+@media(max-width:767.98px){
+ html,body,main,.topline,.site-header,.site-footer,main>section{width:100vw!important;max-width:100vw!important}
+ .container{max-width:100%!important;padding-left:22px!important;padding-right:22px!important}
+ .hero-section{padding:45px 0 55px}
+ .intro-section,.experience-section,.menu-section,.contact-section{padding-top:72px;padding-bottom:72px}
+ .food-frame .carousel-item,.food-frame img{height:clamp(250px,76vw,380px)}
+ .footer-main{gap:24px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
