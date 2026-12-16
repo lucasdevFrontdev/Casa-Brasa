@@ -1,4 +1,4 @@
-// Casa Brasa — interações, movimento e acessibilidade.
+document.documentElement.classList.add("js-motion");
 document.addEventListener("DOMContentLoaded",()=>{
  const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
  const year=$("#year"); if(year) year.textContent=new Date().getFullYear();
@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  if("IntersectionObserver" in window&&!reduce){
   const observer=new IntersectionObserver((entries,obs)=>entries.forEach(entry=>{
    if(entry.isIntersecting){entry.target.classList.add("is-visible");obs.unobserve(entry.target);}
-  }),{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+  }),{threshold:.08,rootMargin:"0px 0px -24px 0px"});
   reveal.forEach(el=>observer.observe(el));
  }else reveal.forEach(el=>el.classList.add("is-visible"));
  const nav=$("#mainNav"), toggler=$(".menu-toggle");
@@ -83,7 +83,9 @@ document.addEventListener("DOMContentLoaded",()=>{
  // GSAP + ScrollTrigger add a second, lightweight layer of editorial motion.
  if(window.gsap&&!reduce){
   if(window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
-  // Hero content is kept visible by CSS; motion must never hide the first screen.
-  // Keep all content visible; CSS transitions and hover effects provide motion without hiding sections.
+  gsap.fromTo(".hero-copy .eyebrow",{y:18},{y:0,duration:.7,ease:"power3.out",delay:.08,clearProps:"transform"});
+  gsap.fromTo(".hero-copy h1",{y:24},{y:0,duration:.9,ease:"power3.out",delay:.16,clearProps:"transform"});
+  gsap.fromTo(".hero-copy .hero-lead, .hero-copy .hero-location",{y:16},{y:0,duration:.75,ease:"power2.out",delay:.28,stagger:.08,clearProps:"transform"});
+  gsap.fromTo(".hero-visual",{y:22},{y:0,duration:1,ease:"power3.out",delay:.2,clearProps:"transform"});
  }
 });
