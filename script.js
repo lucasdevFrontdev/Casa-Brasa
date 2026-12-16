@@ -2,7 +2,6 @@ document.documentElement.classList.add("js-motion");
 document.addEventListener("DOMContentLoaded",()=>{
  const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
  const year=$("#year"); if(year) year.textContent=new Date().getFullYear();
- // jQuery enhancement: consistent focus/hover state for menu cards.
  if(window.jQuery){
   $(".menu-card").on("mouseenter focusin",function(){$(this).addClass("is-interacting");})
    .on("mouseleave focusout",function(){$(this).removeClass("is-interacting");});
@@ -42,7 +41,6 @@ document.addEventListener("DOMContentLoaded",()=>{
   }),{rootMargin:"-30% 0px -60% 0px"});
   sections.forEach(section=>sectionObserver.observe(section));
  }
- // Rolagem suave sem quebrar o colapso do Bootstrap.
  $$('a[href^="#"]').forEach(link=>link.addEventListener("click",event=>{
   const target=$(link.getAttribute("href"));if(!target)return;
   event.preventDefault();target.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
@@ -56,7 +54,6 @@ document.addEventListener("DOMContentLoaded",()=>{
    if(indicator)indicator.textContent=String(event.to+1).padStart(2,"0")+" / "+String(count).padStart(2,"0");
   });
  }
- // Glow e tilt somente em ponteiros precisos (desktop).
  if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!reduce){
   const glow=document.createElement("div");glow.className="cb-cursor-glow";glow.setAttribute("aria-hidden","true");document.body.append(glow);
   let frame=0,x=0,y=0;
@@ -72,20 +69,22 @@ document.addEventListener("DOMContentLoaded",()=>{
    card.addEventListener("pointerleave",()=>card.style.removeProperty("transform"));
   });
  }
- // Pause marquee when page is backgrounded to save resources.
  const marquee=$(".cb-marquee-track");
  document.addEventListener("visibilitychange",()=>{if(marquee)marquee.style.animationPlayState=document.hidden?"paused":"running";});
- // Chart.js: a conceptual brand graphic, deliberately not presented as business statistics.
  const chartCanvas=$("#essenceChart");
  if(chartCanvas&&window.Chart){
   new Chart(chartCanvas,{type:"doughnut",data:{labels:["Fogo & sabor","Cuidado no preparo","Encontro à mesa"],datasets:[{data:[1,1,1],backgroundColor:["#f47735","#ffb078","#8d4528"],borderColor:"#15100c",borderWidth:5,hoverOffset:9,spacing:4}]},options:{responsive:true,maintainAspectRatio:true,cutout:"72%",plugins:{legend:{display:false},tooltip:{enabled:false}}}});
  }
- // GSAP + ScrollTrigger add a second, lightweight layer of editorial motion.
  if(window.gsap&&!reduce){
   if(window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
   gsap.fromTo(".hero-copy .eyebrow",{y:18},{y:0,duration:.7,ease:"power3.out",delay:.08,clearProps:"transform"});
   gsap.fromTo(".hero-copy h1",{y:24},{y:0,duration:.9,ease:"power3.out",delay:.16,clearProps:"transform"});
   gsap.fromTo(".hero-copy .hero-lead, .hero-copy .hero-location",{y:16},{y:0,duration:.75,ease:"power2.out",delay:.28,stagger:.08,clearProps:"transform"});
   gsap.fromTo(".hero-visual",{y:22},{y:0,duration:1,ease:"power3.out",delay:.2,clearProps:"transform"});
+  if(window.ScrollTrigger){
+   gsap.utils.toArray(".ritual-step, .experience-tile, .menu-card, .brand-chart-card, .contact-card").forEach((element,index)=>{
+    gsap.fromTo(element,{y:34,scale:.985},{y:0,scale:1,duration:.85,ease:"power3.out",delay:(index%3)*.06,scrollTrigger:{trigger:element,start:"top 88%",once:true},clearProps:"transform"});
+   });
+  }
  }
 });
