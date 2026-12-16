@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  };
  addEventListener("scroll",()=>{if(!scheduled){requestAnimationFrame(updateScroll);scheduled=true;}},{passive:true});
  addEventListener("resize",updateScroll,{passive:true});updateScroll();
- const reveal=$(".reveal:not(.hero-section .reveal)");
+ const reveal=$$(".reveal:not(.hero-section .reveal)");
  if("IntersectionObserver" in window&&!reduce){
   try{
    const observer=new IntersectionObserver((entries,obs)=>entries.forEach(entry=>{
