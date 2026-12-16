@@ -371,3 +371,8 @@ html.js-motion .hero-visual.reveal{transition-delay:.22s}
   transform:none;
   transition:none;
 }
+
+
+/* Avisos de demonstração: não representam canais de atendimento reais. */
+.contact-demo-note{display:inline-flex;align-items:center;gap:9px;margin:12px 0 0;padding:12px 15px;border:1px solid #ffffff45;color:#fff0e4;font-size:11px;line-height:1.6}
+.footer-demo-note{align-self:center;color:#bfa995;font-size:9px;letter-spacing:1px}
