@@ -58,28 +58,3 @@ Casa-Brasa/
 4. Mantenha a internet conectada para carregar os recursos externos.
 
 Não é necessário executar `npm install`: o repositório não possui `package.json` nem dependências instaladas localmente.
-
-## Verificações manuais
-
-O projeto ainda não possui uma suíte automatizada de testes. Antes de publicar alterações, confira manualmente:
-
-- [ ] A página abre sem erros visíveis no navegador.
-- [ ] O menu abre e fecha em telas pequenas.
-- [ ] Os links do menu levam às seções corretas.
-- [ ] O carrossel permite avançar e voltar entre as imagens.
-- [ ] Os cards e as animações não impedem a leitura ou a navegação.
-- [ ] O layout funciona em celular, tablet e desktop.
-- [ ] A página continua utilizável com a preferência de movimento reduzido ativada.
-- [ ] Imagens, fontes e bibliotecas externas carregam quando há conexão.
-
-Essas verificações são uma lista de conferência, não uma afirmação de que todos os testes já foram executados.
-
-## Publicação
-
-O workflow `.github/workflows/pages.yml` é acionado em alterações enviadas para a branch `main` e também pode ser iniciado manualmente pela aba **Actions** do GitHub. Ele envia os arquivos estáticos para o GitHub Pages.
-
-O status da publicação deve ser conferido na aba **Actions**. Uma execução concluída com falha não deve ser considerada uma publicação bem-sucedida.
-
-## Observações sobre o conteúdo
-
-As imagens são carregadas do Unsplash e os recursos de interface vêm de CDNs externas. Os textos, pratos e elementos de contato fazem parte da apresentação fictícia; substitua-os por informações reais somente se o projeto passar a representar um negócio verdadeiro.
