@@ -289,3 +289,13 @@ img{display:block;max-width:100%}a{-webkit-tap-highlight-color:transparent}
   .hero-visual{display:block!important;opacity:1!important;visibility:visible!important;filter:none!important}
   .hero-section:after{z-index:0}
 }
+
+
+/* FAIL-SAFE: page content is visible even if an animation library or observer fails. */
+.reveal,
+.reveal.is-visible{
+  opacity:1!important;
+  visibility:visible!important;
+  filter:none!important;
+  transform:none!important;
+}
