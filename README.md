@@ -12,7 +12,7 @@ Landing page responsiva criada como projeto acadêmico para a aula de PC. A prop
 - **Nossa casa:** texto de apresentação do conceito do restaurante.
 - **Experiência:** blocos visuais sobre o ambiente e a proposta da marca.
 - **Cardápio:** três itens ilustrativos, sem preços ou compra online.
-- **Contato:** chamada demonstrativa por e-mail.
+- **Contato:** identificação demonstrativa, sem envio de mensagens.
 - **Navegação responsiva:** menu adaptável para telas menores e links para as seções da página.
 
 ## Tecnologias utilizadas
@@ -82,4 +82,4 @@ O status da publicação deve ser conferido na aba **Actions**. Uma execução c
 
 ## Observações sobre o conteúdo
 
-As imagens são carregadas do Unsplash e os recursos de interface vêm de CDNs externas. Os textos, pratos, e-mail e links sociais fazem parte da apresentação fictícia; substitua-os por informações reais somente se o projeto passar a representar um negócio verdadeiro.
+As imagens são carregadas do Unsplash e os recursos de interface vêm de CDNs externas. Os textos, pratos e elementos de contato fazem parte da apresentação fictícia; substitua-os por informações reais somente se o projeto passar a representar um negócio verdadeiro.
