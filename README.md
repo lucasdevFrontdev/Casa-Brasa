@@ -20,7 +20,7 @@ A identidade combina preto profundo, carvão, laranja de brasa e fotografia gast
 | Bootstrap 5.3 | Grid responsivo, navbar, collapse e carousel |
 | Bootstrap Icons | Ícones da interface |
 | jQuery 3.7 | Eventos e estados interativos dos cards |
-| GSAP 3 + ScrollTrigger | Animações de entrada e movimentos acionados pela rolagem em seções, cards e elementos visuais |
+| GSAP 3 + ScrollTrigger | Animações de entrada e entradas coreografadas, animações do hero, efeitos acionados pela rolagem e microinterações |
 | Chart.js 4 | Gráfico conceitual dos três pilares da marca |
 | Google Fonts | Tipografia DM Sans e Playfair Display |
 
