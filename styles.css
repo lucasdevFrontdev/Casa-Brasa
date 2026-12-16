@@ -308,3 +308,27 @@ html.js-motion .reveal.is-visible{
     transform:none;
   }
 }
+
+.floating-stamp{animation:cbFloat 5.5s ease-in-out infinite}
+.hero-orbit{animation:cbOrbit 18s linear infinite}
+.orbit-two{animation-direction:reverse;animation-duration:24s}
+.visual-caption span:first-child{font-variant-numeric:tabular-nums;color:var(--ember)}
+.menu-card{transform-style:preserve-3d}
+.menu-card-body{transition:background .4s ease}
+.menu-card:hover .menu-card-body{background:linear-gradient(110deg,#21150f,#15110e)}
+.btn-primary-custom,.btn-light-custom,.nav-contact{position:relative;overflow:hidden}
+.btn-primary-custom:before,.btn-light-custom:before,.nav-contact:before{
+ content:"";position:absolute;inset:0;transform:translateX(-110%);
+ background:linear-gradient(110deg,transparent 25%,#ffffff35 50%,transparent 75%);
+ transition:transform .7s ease;pointer-events:none
+}
+.btn-primary-custom:hover:before,.btn-light-custom:hover:before,.nav-contact:hover:before{transform:translateX(110%)}
+.experience-note{transition:transform .45s var(--ease),border-color .45s,box-shadow .45s}
+.experience-note:hover{transform:translateY(-8px);border-color:#f4773566;box-shadow:0 25px 55px #0008}
+.contact-circle{animation:cbFloat 6s ease-in-out infinite}
+@keyframes cbOrbit{to{transform:rotate(360deg)}}
+@media(max-width:767.98px){.floating-stamp,.contact-circle{animation-duration:7s}.hero-orbit{animation:none}}
+@media(prefers-reduced-motion:reduce){
+ .floating-stamp,.hero-orbit,.contact-circle{animation:none!important}
+ .btn-primary-custom:before,.btn-light-custom:before,.nav-contact:before{display:none}
+}
