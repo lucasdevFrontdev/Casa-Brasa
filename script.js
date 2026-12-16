@@ -1,4 +1,3 @@
-document.documentElement.classList.add("js-motion");
 document.addEventListener("DOMContentLoaded",()=>{
  const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
  const year=$("#year"); if(year) year.textContent=new Date().getFullYear();
@@ -16,12 +15,17 @@ document.addEventListener("DOMContentLoaded",()=>{
  };
  addEventListener("scroll",()=>{if(!scheduled){requestAnimationFrame(updateScroll);scheduled=true;}},{passive:true});
  addEventListener("resize",updateScroll,{passive:true});updateScroll();
- const reveal=$$(".reveal");
+ const reveal=$(".reveal");
  if("IntersectionObserver" in window&&!reduce){
-  const observer=new IntersectionObserver((entries,obs)=>entries.forEach(entry=>{
-   if(entry.isIntersecting){entry.target.classList.add("is-visible");obs.unobserve(entry.target);}
-  }),{threshold:.08,rootMargin:"0px 0px -24px 0px"});
-  reveal.forEach(el=>observer.observe(el));
+  try{
+   const observer=new IntersectionObserver((entries,obs)=>entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add("is-visible");obs.unobserve(entry.target);}
+   }),{threshold:.08,rootMargin:"0px 0px -24px 0px"});
+   reveal.forEach(el=>observer.observe(el));
+   document.documentElement.classList.add("js-motion");
+  }catch(error){
+   reveal.forEach(el=>el.classList.add("is-visible"));
+  }
  }else reveal.forEach(el=>el.classList.add("is-visible"));
  const nav=$("#mainNav"), toggler=$(".menu-toggle");
  nav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
