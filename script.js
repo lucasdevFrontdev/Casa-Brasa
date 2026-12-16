@@ -2,6 +2,11 @@
 document.addEventListener("DOMContentLoaded",()=>{
  const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
  const year=$("#year"); if(year) year.textContent=new Date().getFullYear();
+ // jQuery enhancement: consistent focus/hover state for menu cards.
+ if(window.jQuery){
+  $(".menu-card").on("mouseenter focusin",function(){$(this).addClass("is-interacting");})
+   .on("mouseleave focusout",function(){$(this).removeClass("is-interacting");});
+ }
  const header=$(".site-header"), back=$(".back-to-top"), reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
  const progress=document.createElement("div");progress.className="cb-progress";progress.setAttribute("aria-hidden","true");document.body.append(progress);
  let scheduled=false;
@@ -70,4 +75,21 @@ document.addEventListener("DOMContentLoaded",()=>{
  // Pause marquee when page is backgrounded to save resources.
  const marquee=$(".cb-marquee-track");
  document.addEventListener("visibilitychange",()=>{if(marquee)marquee.style.animationPlayState=document.hidden?"paused":"running";});
+ // Chart.js: a conceptual brand graphic, deliberately not presented as business statistics.
+ const chartCanvas=$("#essenceChart");
+ if(chartCanvas&&window.Chart){
+  new Chart(chartCanvas,{type:"doughnut",data:{labels:["Fogo & sabor","Cuidado no preparo","Encontro à mesa"],datasets:[{data:[1,1,1],backgroundColor:["#f47735","#ffb078","#8d4528"],borderColor:"#15100c",borderWidth:5,hoverOffset:9,spacing:4}]},options:{responsive:true,maintainAspectRatio:true,cutout:"72%",plugins:{legend:{display:false},tooltip:{enabled:false}}}});
+ }
+ // GSAP + ScrollTrigger add a second, lightweight layer of editorial motion.
+ if(window.gsap&&!reduce){
+  if(window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
+  gsap.from(".hero-copy .eyebrow",{y:18,opacity:0,duration:.8,ease:"power3.out",delay:.12});
+  gsap.from(".hero-copy h1",{y:32,opacity:0,duration:1,ease:"power3.out",delay:.22});
+  gsap.from(".hero-visual",{y:28,opacity:0,scale:.985,duration:1.1,ease:"power3.out",delay:.35});
+  if(window.ScrollTrigger){
+   gsap.utils.toArray(".ritual-step,.brand-chart-card,.experience-tile,.menu-card").forEach((el,i)=>{
+    gsap.fromTo(el,{y:26,opacity:0},{y:0,opacity:1,duration:.75,ease:"power2.out",delay:(i%3)*.08,scrollTrigger:{trigger:el,start:"top 88%",once:true}});
+   });
+  }
+ }
 });
