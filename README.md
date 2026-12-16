@@ -1,43 +1,85 @@
-# Casa Brasa 🔥
+# Casa Brasa
 
-**Projeto acadêmico de desenvolvimento web — aula de PC.**
+Landing page responsiva criada como projeto acadêmico para a aula de PC. A proposta é apresentar a identidade visual de um restaurante fictício, com foco em navegação simples, fotografia de comida e uma experiência visual inspirada no calor da brasa.
 
-Landing page responsiva para um restaurante fictício, criada para praticar estruturação semântica, estilização, bibliotecas JavaScript, animações, componentes interativos e publicação de um site estático no GitHub Pages.
+> **Projeto demonstrativo:** Casa Brasa não representa um restaurante em funcionamento. Cardápio, endereço, redes sociais e contato são ilustrativos; não há sistema de pedidos ou reservas.
 
-🌐 **Site:** https://lucasdevFrontdev.github.io/Casa-Brasa/
+**Site publicado:** https://lucasdevFrontdev.github.io/Casa-Brasa/
 
-## Conceito visual
+## O que a página apresenta
 
-A identidade combina preto profundo, carvão, laranja de brasa e imagens dinâmicas. A interface foi pensada para desktop, notebook, tablet e celular, com navegação adaptável e efeitos que respeitam a preferência do usuário por movimento reduzido.
+- **Início:** apresentação da marca, chamada principal e carrossel de imagens.
+- **Nossa casa:** texto de apresentação do conceito do restaurante.
+- **Experiência:** blocos visuais sobre o ambiente e a proposta da marca.
+- **Cardápio:** três itens ilustrativos, sem preços ou compra online.
+- **Contato:** chamada demonstrativa por e-mail.
+- **Navegação responsiva:** menu adaptável para telas menores e links para as seções da página.
 
-## Tecnologias e bibliotecas
+## Tecnologias utilizadas
 
-| Tecnologia | Como é usada no projeto |
+| Tecnologia | Uso neste projeto |
 |---|---|
-| HTML5 | Estrutura semântica e acessível |
-| CSS3 | Design responsivo, grid/flexbox, variáveis, efeitos e animações |
-| JavaScript (ES6+) | Interações, rolagem, menu e lógica da página |
-| Bootstrap 5.3 | Grid responsivo, navbar, collapse e carousel |
-| Bootstrap Icons | Ícones da interface |
-| jQuery 3.7 | Eventos e estados interativos dos cards |
-| GSAP 3 + ScrollTrigger | Animações de entrada , animações do hero, efeitos acionados pela rolagem |
-| Google Fonts | Tipografia DM Sans e Playfair Display |
+| HTML5 | Estrutura e conteúdo das seções. |
+| CSS3 | Identidade visual, layout responsivo, efeitos e animações. |
+| JavaScript | Menu, rolagem, elementos que aparecem durante a navegação, ano do rodapé e interações. |
+| Bootstrap 5.3 | Grid, navegação responsiva e carrossel. |
+| Bootstrap Icons | Ícones da interface. |
+| jQuery 3.7 | Estados visuais dos cards do cardápio. |
+| GSAP 3 e ScrollTrigger | Animações de elementos e efeitos acionados pela rolagem. |
+| Chart.js 4 | Gráfico conceitual da seção “Nossa essência”. |
+| Google Fonts | Fontes DM Sans e Playfair Display. |
 
-As bibliotecas são carregadas por CDN; não é necessário processo de build ou instalação de pacotes para publicar no GitHub Pages. O projeto mantém alternativas em CSS e JavaScript nativo para que o conteúdo continue acessível caso uma biblioteca externa não carregue.
+As bibliotecas são carregadas por CDN. Por isso, é necessária uma conexão com a internet para que fontes, ícones, bibliotecas e imagens externas sejam carregados. A página não usa backend, banco de dados ou processo de compilação.
 
-## Estrutura do projeto
+## Arquivos principais
 
-- `index.html` — conteúdo, seções e carregamento das bibliotecas.
-- `styles.css` — identidade visual, layout responsivo e animações.
-- `script.js` — interações, jQuery, GSAP, ScrollTrigger e gráfico Chart.js.
-- `.github/workflows/pages.yml` — fluxo de publicação do GitHub Pages.
+```text
+Casa-Brasa/
+├── .github/
+│   └── workflows/
+│       └── pages.yml
+├── index.html
+├── styles.css
+├── script.js
+├── LICENSE
+└── README.md
+```
 
-## Como executar localmente
+- `index.html`: conteúdo da página e inclusão das bibliotecas externas.
+- `styles.css`: cores, tipografia, organização dos blocos e comportamento em diferentes larguras de tela.
+- `script.js`: interações da interface, animações e atualização do ano no rodapé.
+- `.github/workflows/pages.yml`: publicação automática no GitHub Pages.
 
-1. Baixe ou clone este repositório.
-2. Abra `index.html` no navegador ou use a extensão Live Server no VS Code.
-3. Para carregar as bibliotecas externas, mantenha conexão com a internet.
+## Executar localmente
 
-## Observação acadêmica
+1. Faça o download do repositório ou clone-o.
+2. Abra a pasta no editor de sua preferência.
+3. Inicie um servidor local — por exemplo, a extensão Live Server no VS Code — ou abra o arquivo `index.html` no navegador.
+4. Mantenha a internet conectada para carregar os recursos externos.
 
-Casa Brasa é uma marca fictícia criada para fins educacionais. Fotos são carregadas de fontes externas (Unsplash), e-mail, localização, redes sociais e itens do cardápio são demonstrativos. O gráfico apresenta pilares conceituais da identidade, não indicadores reais de vendas ou desempenho.
+Não é necessário executar `npm install`: o repositório não possui `package.json` nem dependências instaladas localmente.
+
+## Verificações manuais
+
+O projeto ainda não possui uma suíte automatizada de testes. Antes de publicar alterações, confira manualmente:
+
+- [ ] A página abre sem erros visíveis no navegador.
+- [ ] O menu abre e fecha em telas pequenas.
+- [ ] Os links do menu levam às seções corretas.
+- [ ] O carrossel permite avançar e voltar entre as imagens.
+- [ ] Os cards e as animações não impedem a leitura ou a navegação.
+- [ ] O layout funciona em celular, tablet e desktop.
+- [ ] A página continua utilizável com a preferência de movimento reduzido ativada.
+- [ ] Imagens, fontes e bibliotecas externas carregam quando há conexão.
+
+Essas verificações são uma lista de conferência, não uma afirmação de que todos os testes já foram executados.
+
+## Publicação
+
+O workflow `.github/workflows/pages.yml` é acionado em alterações enviadas para a branch `main` e também pode ser iniciado manualmente pela aba **Actions** do GitHub. Ele envia os arquivos estáticos para o GitHub Pages.
+
+O status da publicação deve ser conferido na aba **Actions**. Uma execução concluída com falha não deve ser considerada uma publicação bem-sucedida.
+
+## Observações sobre o conteúdo
+
+As imagens são carregadas do Unsplash e os recursos de interface vêm de CDNs externas. Os textos, pratos, e-mail e links sociais fazem parte da apresentação fictícia; substitua-os por informações reais somente se o projeto passar a representar um negócio verdadeiro.
