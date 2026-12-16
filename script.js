@@ -58,33 +58,6 @@ document.addEventListener("DOMContentLoaded",()=>{
    document.addEventListener("visibilitychange",()=>{cancelAnimationFrame(raf);if(!document.hidden)drawEmbers();});
   }
  }
- const storySection=$("#brasa-story"),storyImages=$(".story-image"),storyChapters=$(".story-chapter");
- if(storySection&&storyImages.length&&storyChapters.length){
-  const activateStory=index=>{
-   storyImages.forEach((image,i)=>image.classList.toggle("is-active",i===index));
-   storyChapters.forEach((chapter,i)=>chapter.classList.toggle("is-active",i===index));
-   const count=$("#brasa-story .story-counter b");
-   if(count)count.textContent=String(index+1).padStart(2,"0");
-  };
-  if(window.gsap&&window.ScrollTrigger&&!reduce){
-   try{
-    gsap.registerPlugin(ScrollTrigger);
-    const storyTimeline=gsap.timeline({scrollTrigger:{trigger:".story-stage",start:"top top+=90",end:()=>"+="+(storyChapters.length*window.innerHeight*.82),scrub:1,pin:".story-visual",pinSpacing:true,invalidateOnRefresh:true}});
-    storyChapters.forEach((chapter,index)=>{
-     storyTimeline.call(()=>activateStory(index),null,index===0?0:">");
-     if(index<storyImages.length)storyTimeline.to(storyImages[index],{scale:1,duration:1,ease:"none"},index===0?0:">");
-     if(index>0)storyTimeline.to(storyImages[index-1],{scale:1.12,duration:.5,opacity:0,ease:"none"},"<");
-    });
-    ScrollTrigger.refresh();
-   }catch{
-    const storyObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)activateStory(Number(entry.target.dataset.story));}),{threshold:.55});
-    storyChapters.forEach(chapter=>storyObserver.observe(chapter));
-   }
-  }else{
-   const storyObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)activateStory(Number(entry.target.dataset.story));}),{threshold:.55});
-   storyChapters.forEach(chapter=>storyObserver.observe(chapter));
-  }
- }
  const nav=$("#mainNav"), toggler=$(".menu-toggle");
  nav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
   if(innerWidth<992&&nav.classList.contains("show")&&window.bootstrap)bootstrap.Collapse.getOrCreateInstance(nav).hide();
