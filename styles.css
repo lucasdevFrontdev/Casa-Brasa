@@ -361,3 +361,13 @@ html.js-motion .hero-visual.reveal{transition-delay:.22s}
 @media(prefers-reduced-motion:reduce){
  html.js-motion .reveal,html.js-motion .reveal.delay-1,html.js-motion .reveal.delay-2,html.js-motion .reveal.delay-3{transition:none!important}
 }
+
+@media(max-width:767.98px){
+  .hero-section{padding-top:76px}
+}
+.hero-section .reveal{
+  opacity:1;
+  filter:none;
+  transform:none;
+  transition:none;
+}
