@@ -4,7 +4,7 @@
 
 Landing page responsiva para um restaurante fictício, criada para praticar estruturação semântica, estilização, bibliotecas JavaScript, animações, componentes interativos e publicação de um site estático no GitHub Pages.
 
-🌐 **Site:** https://renaneduardodesigner.github.io/Casa-Brasa/
+🌐 **Site:** https://lucasdevFrontdev.github.io/Casa-Brasa/
 
 ## Conceito visual
 
