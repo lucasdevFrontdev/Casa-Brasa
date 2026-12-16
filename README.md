@@ -20,11 +20,11 @@ A identidade combina preto profundo, carvão, laranja de brasa e fotografia gast
 | Bootstrap 5.3 | Grid responsivo, navbar, collapse e carousel |
 | Bootstrap Icons | Ícones da interface |
 | jQuery 3.7 | Eventos e estados interativos dos cards |
-| GSAP 3 + ScrollTrigger | Animações de entrada e movimento acionado pela rolagem |
+| GSAP 3 + ScrollTrigger | Animações de entrada e movimentos acionados pela rolagem em seções, cards e elementos visuais |
 | Chart.js 4 | Gráfico conceitual dos três pilares da marca |
 | Google Fonts | Tipografia DM Sans e Playfair Display |
 
-As bibliotecas são carregadas por CDN; não é necessário processo de build ou instalação de pacotes para publicar no GitHub Pages.
+As bibliotecas são carregadas por CDN; não é necessário processo de build ou instalação de pacotes para publicar no GitHub Pages. O projeto mantém alternativas em CSS e JavaScript nativo para que o conteúdo continue acessível caso uma biblioteca externa não carregue.
 
 ## Estrutura do projeto
 
